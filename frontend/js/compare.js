@@ -102,7 +102,7 @@ async function runBenchmark() {
     statusEl.textContent = 'Running benchmark on this server...';
 
     try {
-        const response = await fetch(window.apiUrl('/api/benchmark'), { method: 'POST' });
+        const response = await window.apiFetch('/api/benchmark', { method: 'POST' });
         if (!response.ok) throw new Error(`Backend returned ${response.status}.`);
         const data = await response.json();
 
@@ -143,7 +143,7 @@ async function runBenchmark() {
 
 async function loadMetrics() {
     try {
-        const response = await fetch(window.apiUrl('/api/metrics'));
+        const response = await window.apiFetch('/api/metrics');
         if (response.status === 404) {
             renderMetricsChart(null);
             return;

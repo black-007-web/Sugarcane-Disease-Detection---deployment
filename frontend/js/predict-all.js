@@ -74,7 +74,7 @@ predictBtn.addEventListener('click', async () => {
     formData.append('file', selectedFile);
 
     try {
-        const response = await fetch(window.apiUrl('/api/predict-all'), { method: 'POST', body: formData });
+        const response = await window.apiFetch('/api/predict-all', { method: 'POST', body: formData });
         const data = await response.json();
 
         if (!response.ok) throw new Error(data.error || 'Something went wrong.');

@@ -101,7 +101,7 @@ predictBtn.addEventListener('click', async () => {
     formData.append('model_key', selectedModelKey);
 
     try {
-        const response = await fetch(window.apiUrl('/api/predict-individual'), { method: 'POST', body: formData });
+        const response = await window.apiFetch('/api/predict-individual', { method: 'POST', body: formData });
         const data = await response.json();
 
         if (!response.ok) throw new Error(data.error || 'Something went wrong.');

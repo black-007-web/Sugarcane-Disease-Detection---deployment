@@ -20,6 +20,10 @@
             <span>Sugarcane<strong>AI</strong></span>
         </a>
         <div class="nav-links">
+            <span class="backend-status" data-backend-status data-state="checking" role="status" aria-live="polite" title="Checking backend connection">
+                <span class="backend-status-dot" aria-hidden="true"></span>
+                <span class="backend-status-label">Checking backend</span>
+            </span>
             <a href="/" class="back-link">&larr; All doors</a>
             <a href="/predict-all">Combined</a>
             <a href="/predict-individual">Individual</a>
@@ -89,5 +93,6 @@
 
     <script src="/js/api-config.js"></script>
     <script src="/js/compare.js"></script>
+    <script src="/js/backend-status.js"></script>
 </body>
 </html>

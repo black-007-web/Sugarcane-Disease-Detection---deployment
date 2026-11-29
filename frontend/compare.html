@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Model Comparison — SugarcaneAI</title>
-    <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" href="/images/logo.png">
+    <link rel="stylesheet" href="/css/style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head>
 <body>
@@ -16,7 +16,7 @@
 
     <nav class="navbar">
         <a href="/" class="nav-brand">
-            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="logo" class="nav-logo">
+            <img src="/images/logo.png" alt="logo" class="nav-logo">
             <span>Sugarcane<strong>AI</strong></span>
         </a>
         <div class="nav-links">
@@ -30,7 +30,7 @@
         <section class="hero hero-compact">
             <span class="hero-badge">Door 03 · Model Comparison</span>
             <h1>Three architectures,<br><span class="gradient-text">one dataset.</span></h1>
-            <p>Accuracy, precision, recall, F1-score from your held-out test set, plus live inference speed measured on this machine.</p>
+            <p>Accuracy, precision, recall, and F1-score from your held-out test set, plus inference speed measured on the backend.</p>
         </section>
 
         <div id="no-metrics-notice" class="error-box hidden" style="margin-bottom:1.5rem;">
@@ -87,11 +87,7 @@
         <p>CSE 466 — Python-Based Project Development · Sugarcane Leaf Disease Classification</p>
     </footer>
 
-    <script>
-        window.MODEL_REGISTRY = {{ models | tojson }};
-        window.MODEL_ORDER = {{ model_order | tojson }};
-        window.COMPARISON_METRICS = {{ metrics_json | safe }};
-    </script>
-    <script src="{{ url_for('static', filename='js/compare.js') }}"></script>
+    <script src="/js/api-config.js"></script>
+    <script src="/js/compare.js"></script>
 </body>
 </html>

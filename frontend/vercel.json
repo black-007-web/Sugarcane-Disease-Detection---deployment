@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/compare", "destination": "/compare.html" },
+    { "source": "/predict-all", "destination": "/predict-all.html" },
+    { "source": "/predict-individual", "destination": "/predict-individual.html" },
+    { "source": "/result", "destination": "/result.html" }
+  ]
+}

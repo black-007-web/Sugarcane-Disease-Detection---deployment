@@ -1,7 +1,31 @@
-.venv/
-.venv-1/
-venv/
+# Virtual environments
+.venv*/
+venv*/
+env/
+ENV/
+
+# Python-generated files
 __pycache__/
 *.py[cod]
-Project/static/uploads/*
-!.gitkeep
+
+# Local configuration and credentials
+.env
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+id_rsa
+id_ed25519
+credentials*.json
+service-account*.json
+
+# Local logs and editor/OS files
+*.log
+Thumbs.db
+.DS_Store
+
+# User-uploaded files
+backend/uploads/*
+!backend/uploads/.gitkeep

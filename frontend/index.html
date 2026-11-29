@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SugarcaneAI — Leaf Disease Classifier</title>
-    <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" href="/images/logo.png">
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 
@@ -15,7 +15,7 @@
 
     <nav class="navbar">
         <a href="/" class="nav-brand">
-            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="logo" class="nav-logo">
+            <img src="/images/logo.png" alt="logo" class="nav-logo">
             <span>Sugarcane<strong>AI</strong></span>
         </a>
         <div class="nav-links">
@@ -76,12 +76,18 @@
         </section>
 
         <section class="model-strip">
-            {% for key in model_order %}
-            <div class="model-chip" style="--chip-color: {{ models[key].color }}">
+            <div class="model-chip" style="--chip-color: #66bb6a">
                 <span class="model-chip-dot"></span>
-                {{ models[key].display_name }}
+                EfficientNetB0
             </div>
-            {% endfor %}
+            <div class="model-chip" style="--chip-color: #42a5f5">
+                <span class="model-chip-dot"></span>
+                DenseNet201
+            </div>
+            <div class="model-chip" style="--chip-color: #ffa726">
+                <span class="model-chip-dot"></span>
+                MobileNetV3Large
+            </div>
         </section>
 
     </main>
@@ -90,6 +96,6 @@
         <p>CSE 466 — Python-Based Project Development · Sugarcane Leaf Disease Classification</p>
     </footer>
 
-    <script src="{{ url_for('static', filename='js/landing.js') }}"></script>
+    <script src="/js/landing.js"></script>
 </body>
 </html>

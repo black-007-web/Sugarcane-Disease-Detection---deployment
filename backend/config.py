@@ -3,15 +3,24 @@
 # ============================================================
 import os
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SAVED_MODEL_DIR = os.path.join(BASE_DIR, 'saved_model')
 CLASS_NAMES_PATH = os.path.join(SAVED_MODEL_DIR, 'class_names.json')
 COMPARISON_METRICS_PATH = os.path.join(SAVED_MODEL_DIR, 'comparison_metrics.json')
 
-UPLOAD_FOLDER = os.path.join(BASE_DIR, 'static', 'uploads')
+UPLOAD_FOLDER = os.path.join(BASE_DIR, 'uploads')
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg'}
 MAX_CONTENT_LENGTH = 5 * 1024 * 1024  # 5 MB max upload size
 IMG_SIZE = (224, 224)
+CORS_ORIGINS = [
+    origin.strip().rstrip('/')
+    for origin in os.environ.get(
+        'CORS_ORIGINS',
+        'http://localhost:3000,http://127.0.0.1:3000,'
+        'http://localhost:5500,http://127.0.0.1:5500'
+    ).split(',')
+    if origin.strip()
+]
 
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
@@ -33,9 +42,7 @@ def _find_model_file(candidates):
 
 
 # ------------------------------------------------------------
-# MODEL REGISTRY — single source of truth for all 3 models.
-# Every route, the model loader, and the frontend all read from
-# this dict, so adding a 4th model later means editing ONE place.
+# MODEL REGISTRY — server-side source of truth for all 3 models.
 #
 # `preprocess` matches the exact Keras module each architecture
 # needs — this MUST match what was used during training in Colab,
@@ -69,15 +76,3 @@ MODEL_REGISTRY = {
 # individual door tabs, comparison charts) — keep this consistent
 # everywhere so the same model always appears in the same position.
 MODEL_ORDER = ["efficientnet", "densenet201", "mobilenetv3"]
-
-# ------------------------------------------------------------
-# PUBLIC_MODEL_REGISTRY — safe to send to the browser.
-# MODEL_REGISTRY above includes each model's local filesystem `path`,
-# which must NEVER reach client-side JS (it leaks server directory
-# structure). Templates that do `{{ models | tojson }}` for JS use
-# THIS dict instead — everything except `path`.
-# ------------------------------------------------------------
-PUBLIC_MODEL_REGISTRY = {
-    key: {k: v for k, v in entry.items() if k != "path"}
-    for key, entry in MODEL_REGISTRY.items()
-}

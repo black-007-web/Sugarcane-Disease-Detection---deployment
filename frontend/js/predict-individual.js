@@ -101,7 +101,7 @@ predictBtn.addEventListener('click', async () => {
     formData.append('model_key', selectedModelKey);
 
     try {
-        const response = await fetch('/api/predict-individual', { method: 'POST', body: formData });
+        const response = await fetch(window.apiUrl('/api/predict-individual'), { method: 'POST', body: formData });
         const data = await response.json();
 
         if (!response.ok) throw new Error(data.error || 'Something went wrong.');
@@ -117,7 +117,7 @@ predictBtn.addEventListener('click', async () => {
 
 function displayResult(data) {
     resultModelName.textContent = `${data.model_display_name} — Diagnosis`;
-    resultImage.src = data.image_url;
+    resultImage.src = window.apiUrl(data.image_url);
     predictedClass.textContent = data.predicted_class;
 
     const confidencePercent = (data.confidence * 100).toFixed(2);

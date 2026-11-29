@@ -3,7 +3,6 @@
 // ============================================================
 const modelRegistry = window.MODEL_REGISTRY;
 const modelOrder = window.MODEL_ORDER;
-const metrics = window.COMPARISON_METRICS; // null if notebook export not run yet
 
 const CHART_TEXT_COLOR = '#9fb0a3';
 const CHART_GRID_COLOR = 'rgba(255,255,255,0.06)';
@@ -17,7 +16,7 @@ const modelLabels = modelOrder.map(key => modelRegistry[key].display_name);
 // ------------------------------------------------------------
 // Metrics bar chart + table (Accuracy / Precision / Recall / F1)
 // ------------------------------------------------------------
-function renderMetricsChart() {
+function renderMetricsChart(metrics) {
     if (!metrics) {
         document.getElementById('no-metrics-notice').classList.remove('hidden');
         document.querySelector('.chart-card').style.opacity = '0.4';
@@ -103,7 +102,8 @@ async function runBenchmark() {
     statusEl.textContent = 'Running benchmark on this server...';
 
     try {
-        const response = await fetch('/api/benchmark', { method: 'POST' });
+        const response = await fetch(window.apiUrl('/api/benchmark'), { method: 'POST' });
+        if (!response.ok) throw new Error(`Backend returned ${response.status}.`);
         const data = await response.json();
 
         const labels = modelOrder.filter(k => data[k]).map(k => data[k].display_name);
@@ -137,11 +137,27 @@ async function runBenchmark() {
 
         statusEl.textContent = `Benchmarked on ${new Date().toLocaleTimeString()} · 5 runs per model, averaged.`;
     } catch (err) {
-        statusEl.textContent = 'Benchmark failed — is the server running?';
+        statusEl.textContent = `Benchmark failed: ${err.message}`;
+    }
+}
+
+async function loadMetrics() {
+    try {
+        const response = await fetch(window.apiUrl('/api/metrics'));
+        if (response.status === 404) {
+            renderMetricsChart(null);
+            return;
+        }
+        if (!response.ok) throw new Error(`Backend returned ${response.status}.`);
+        renderMetricsChart(await response.json());
+    } catch (err) {
+        const notice = document.getElementById('no-metrics-notice');
+        notice.textContent = `Could not load comparison metrics: ${err.message}`;
+        notice.classList.remove('hidden');
     }
 }
 
 document.getElementById('run-benchmark-btn').addEventListener('click', runBenchmark);
 
-renderMetricsChart();
+loadMetrics();
 runBenchmark();

@@ -74,7 +74,7 @@ predictBtn.addEventListener('click', async () => {
     formData.append('file', selectedFile);
 
     try {
-        const response = await fetch('/api/predict-all', { method: 'POST', body: formData });
+        const response = await fetch(window.apiUrl('/api/predict-all'), { method: 'POST', body: formData });
         const data = await response.json();
 
         if (!response.ok) throw new Error(data.error || 'Something went wrong.');
@@ -115,7 +115,7 @@ function displayResults(data) {
                 <span class="model-result-name">${r.model_display_name}</span>
                 <span class="certainty-pill ${r.certainty}">${r.certainty}</span>
             </div>
-            <img src="${data.image_url}" class="model-result-image" alt="Leaf">
+            <img src="${window.apiUrl(data.image_url)}" class="model-result-image" alt="Leaf">
             <p class="result-label">Predicted Class</p>
             <h3 class="predicted-class model-result-class">${r.predicted_class}</h3>
             <div class="confidence-bar-track">

@@ -1,10 +1,11 @@
 # ============================================================
-# app.py — Main Flask application: landing page + 3 "doors"
+# app.py — Flask API for the static frontend
 # ============================================================
 import os
 import time
 import json
-from flask import Flask, request, jsonify, render_template
+from flask import Flask, request, jsonify, send_from_directory
+from flask_cors import CORS
 from werkzeug.utils import secure_filename
 
 import config
@@ -12,12 +13,9 @@ from model_loader import MODELS, CLASS_NAMES
 from preprocess import allowed_file
 from predict import predict_single, predict_all
 
-app = Flask(
-    __name__,
-    template_folder=os.path.join(config.BASE_DIR, 'templates'),
-    static_folder=os.path.join(config.BASE_DIR, 'static')
-)
+app = Flask(__name__)
 app.config['MAX_CONTENT_LENGTH'] = config.MAX_CONTENT_LENGTH
+CORS(app, resources={r"/api/*": {"origins": config.CORS_ORIGINS}})
 
 
 def _save_upload(file):
@@ -39,27 +37,6 @@ def _save_upload(file):
     return (save_path, filename), None
 
 
-# ------------------------------------------------------------
-# LANDING PAGE — the "3 doors"
-# ------------------------------------------------------------
-@app.route('/')
-def index():
-    return render_template('index.html', models=config.PUBLIC_MODEL_REGISTRY, model_order=config.MODEL_ORDER)
-
-
-@app.route('/about')
-def about():
-    return render_template('about.html')
-
-
-# ------------------------------------------------------------
-# DOOR 1 — Combined prediction (all models, one page)
-# ------------------------------------------------------------
-@app.route('/predict-all')
-def predict_all_page():
-    return render_template('predict_all.html', models=config.PUBLIC_MODEL_REGISTRY, model_order=config.MODEL_ORDER)
-
-
 @app.route('/api/predict-all', methods=['POST'])
 def api_predict_all():
     if 'file' not in request.files:
@@ -78,16 +55,8 @@ def api_predict_all():
     except Exception as e:
         return jsonify({"error": f"Prediction failed: {str(e)}"}), 500
 
-    result["image_url"] = f"/static/uploads/{filename}"
+    result["image_url"] = f"/api/uploads/{filename}"
     return jsonify(result), 200
-
-
-# ------------------------------------------------------------
-# DOOR 2 — Individual prediction (pick one model)
-# ------------------------------------------------------------
-@app.route('/predict-individual')
-def predict_individual_page():
-    return render_template('predict_individual.html', models=config.PUBLIC_MODEL_REGISTRY, model_order=config.MODEL_ORDER)
 
 
 @app.route('/api/predict-individual', methods=['POST'])
@@ -116,30 +85,27 @@ def api_predict_individual():
     except Exception as e:
         return jsonify({"error": f"Prediction failed: {str(e)}"}), 500
 
-    result["image_url"] = f"/static/uploads/{filename}"
+    result["image_url"] = f"/api/uploads/{filename}"
     return jsonify(result), 200
 
 
-# ------------------------------------------------------------
-# DOOR 3 — Comparison + charts
-# ------------------------------------------------------------
-@app.route('/compare')
-def compare_page():
-    # Metrics come from your Colab notebook's Milestone 11 comparison
-    # cell (accuracy/precision/recall/f1 per model), exported as JSON.
-    # If that file doesn't exist yet, the page still renders with a
-    # friendly "run the export cell" notice instead of crashing.
-    metrics = None
-    if os.path.exists(config.COMPARISON_METRICS_PATH):
-        with open(config.COMPARISON_METRICS_PATH, 'r') as f:
-            metrics = json.load(f)
+@app.get('/api/health')
+def api_health():
+    return jsonify({"status": "ok", "loaded_models": list(MODELS.keys())})
 
-    return render_template(
-        'compare.html',
-        models=config.PUBLIC_MODEL_REGISTRY,
-        model_order=config.MODEL_ORDER,
-        metrics_json=json.dumps(metrics) if metrics else 'null'
-    )
+
+@app.get('/api/metrics')
+def api_metrics():
+    if not os.path.exists(config.COMPARISON_METRICS_PATH):
+        return jsonify({"error": "Comparison metrics are not available."}), 404
+
+    with open(config.COMPARISON_METRICS_PATH, 'r', encoding='utf-8') as metrics_file:
+        return jsonify(json.load(metrics_file))
+
+
+@app.get('/api/uploads/<path:filename>')
+def uploaded_image(filename):
+    return send_from_directory(config.UPLOAD_FOLDER, filename)
 
 
 @app.route('/api/benchmark', methods=['POST'])
@@ -187,7 +153,7 @@ def file_too_large(e):
 
 
 if __name__ == '__main__':
-    print("\nWorking Backend API — 3-model app")
+    print("\nStarting Sugarcane Disease Detection API")
     print(f"  Loaded models: {list(MODELS.keys())}")
     print(f"  Classes: {CLASS_NAMES}")
     print("  Starting Flask server at http://127.0.0.1:5000 ...\n")

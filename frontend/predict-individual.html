@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Individual Prediction — SugarcaneAI</title>
-    <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" href="/images/logo.png">
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 
@@ -15,7 +15,7 @@
 
     <nav class="navbar">
         <a href="/" class="nav-brand">
-            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="logo" class="nav-logo">
+            <img src="/images/logo.png" alt="logo" class="nav-logo">
             <span>Sugarcane<strong>AI</strong></span>
         </a>
         <div class="nav-links">
@@ -33,15 +33,21 @@
         </section>
 
         <div class="model-tabs" id="model-tabs" role="tablist">
-            {% for key in model_order %}
-            <button class="model-tab {% if loop.first %}active{% endif %}"
-                    data-model-key="{{ key }}"
-                    style="--tab-color: {{ models[key].color }}"
-                    role="tab">
+            <button class="model-tab active" data-model-key="efficientnet"
+                    style="--tab-color: #66bb6a" role="tab">
                 <span class="model-tab-dot"></span>
-                {{ models[key].short_name }}
+                EfficientNet
             </button>
-            {% endfor %}
+            <button class="model-tab" data-model-key="densenet201"
+                    style="--tab-color: #42a5f5" role="tab">
+                <span class="model-tab-dot"></span>
+                DenseNet
+            </button>
+            <button class="model-tab" data-model-key="mobilenetv3"
+                    style="--tab-color: #ffa726" role="tab">
+                <span class="model-tab-dot"></span>
+                MobileNet
+            </button>
         </div>
 
         <section class="upload-card">
@@ -124,12 +130,7 @@
         <p>CSE 466 — Python-Based Project Development · Sugarcane Leaf Disease Classification</p>
     </footer>
 
-    <script>
-        // Pass the Jinja-rendered model registry to JS as real JSON
-        // (display names + short names), so predict-individual.js
-        // doesn't need to duplicate this data or re-derive it from the DOM.
-        window.MODEL_REGISTRY = {{ models | tojson }};
-    </script>
-    <script src="{{ url_for('static', filename='js/predict-individual.js') }}"></script>
+    <script src="/js/api-config.js"></script>
+    <script src="/js/predict-individual.js"></script>
 </body>
 </html>

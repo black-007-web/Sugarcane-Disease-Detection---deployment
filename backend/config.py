@@ -12,15 +12,18 @@ UPLOAD_FOLDER = os.path.join(BASE_DIR, 'uploads')
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg'}
 MAX_CONTENT_LENGTH = 5 * 1024 * 1024  # 5 MB max upload size
 IMG_SIZE = (224, 224)
-CORS_ORIGINS = [
-    origin.strip().rstrip('/')
-    for origin in os.environ.get(
-        'CORS_ORIGINS',
-        'http://localhost:3000,http://127.0.0.1:3000,'
-        'http://localhost:5500,http://127.0.0.1:5500'
-    ).split(',')
-    if origin.strip()
-]
+CORS_ORIGINS = list(dict.fromkeys([
+    'https://sugarcane-disease-detection-deploym.vercel.app',
+    *[
+        origin.strip().rstrip('/')
+        for origin in os.environ.get(
+            'CORS_ORIGINS',
+            'http://localhost:3000,http://127.0.0.1:3000,'
+            'http://localhost:5500,http://127.0.0.1:5500'
+        ).split(',')
+        if origin.strip()
+    ]
+]))
 
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 

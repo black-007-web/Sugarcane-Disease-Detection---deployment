@@ -11,9 +11,9 @@ Training notebooks, datasets, and reports are not included in this repository.
    `Procfile`. The model files and class metadata are in `backend/saved_model`.
 3. After the service is deployed, copy its public URL (for example,
    `https://your-service.up.railway.app`).
-4. Set the Railway variable `CORS_ORIGINS` to the exact Vercel origin, such as
-   `https://your-project.vercel.app`. Add additional comma-separated origins
-   only if needed.
+4. The production Vercel origin is included in the backend CORS allowlist.
+   Set Railway's optional `CORS_ORIGINS` variable to add comma-separated
+   development or preview origins.
 5. Confirm `https://your-service.up.railway.app/api/health` returns JSON with
    `"status": "ok"`.
 
@@ -28,8 +28,9 @@ Training notebooks, datasets, and reports are not included in this repository.
    `/predict-individual`, and `/result` to their static HTML pages.
 
 The browser sends predictions and benchmarks to the Railway `/api/...` routes.
-Set the Railway `CORS_ORIGINS` value to the exact origin serving the frontend,
-including any custom domain.
+The backend allows only the configured production Vercel origin and local
+development origins by default. Add any custom frontend domains to
+`CORS_ORIGINS`; do not use `*`.
 
 ## Local development
 

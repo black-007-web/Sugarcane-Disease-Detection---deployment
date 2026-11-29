@@ -21,9 +21,9 @@ Training notebooks, datasets, and reports are not included in this repository.
 
 1. Import the same repository into Vercel and set **Root Directory** to
    `frontend`.
-2. In `frontend/js/api-config.js`, replace
-   `https://YOUR-RAILWAY-SERVICE.up.railway.app` with the Railway service URL.
-   Commit and redeploy that change.
+2. `frontend/js/api-config.js` is configured for the production Railway service.
+   Update `window.API_BASE_URL` there if you change backend services, then
+   redeploy the frontend.
 3. The included `vercel.json` maps `/about`, `/compare`, `/predict-all`,
    `/predict-individual`, and `/result` to their static HTML pages.
 

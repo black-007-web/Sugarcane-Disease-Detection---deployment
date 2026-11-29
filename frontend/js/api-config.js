@@ -1,6 +1,6 @@
 const isLocalDevelopment = ['localhost', '127.0.0.1'].includes(window.location.hostname);
 
-window.API_BASE_URL = 'https://YOUR-RAILWAY-SERVICE.up.railway.app';
+window.API_BASE_URL = 'https://sugarcane-disease-detection-deployment-production.up.railway.app';
 if (isLocalDevelopment) window.API_BASE_URL = 'http://127.0.0.1:5000';
 window.MODEL_REGISTRY = {
     efficientnet: {

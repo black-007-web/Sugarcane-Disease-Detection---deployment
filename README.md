@@ -1,7 +1,7 @@
 # Sugarcane-Disease-Detection---deployment
 
-The project is split into a static Vercel frontend, a Flask API for Railway, and
-research files kept outside both deployment roots.
+The project is split into a static Vercel frontend and a Flask API for Railway.
+Training notebooks, datasets, and reports are not included in this repository.
 
 ## Deploy the backend to Railway
 
@@ -24,8 +24,8 @@ research files kept outside both deployment roots.
 2. In `frontend/js/api-config.js`, replace
    `https://YOUR-RAILWAY-SERVICE.up.railway.app` with the Railway service URL.
    Commit and redeploy that change.
-3. The included `vercel.json` maps `/about`, `/compare`, `/predict-all`, and
-   `/predict-individual` to their static HTML pages.
+3. The included `vercel.json` maps `/about`, `/compare`, `/predict-all`,
+   `/predict-individual`, and `/result` to their static HTML pages.
 
 The browser sends predictions and benchmarks to the Railway `/api/...` routes.
 Set the Railway `CORS_ORIGINS` value to the exact origin serving the frontend,

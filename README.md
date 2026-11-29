@@ -8,7 +8,9 @@ Training notebooks, datasets, and reports are not included in this repository.
 1. Create a Railway service from this repository and set its **Root Directory**
    to `backend`.
 2. The service uses Python 3.11, installs `requirements.txt`, and starts through
-   `Procfile`. The model files and class metadata are in `backend/saved_model`.
+   `Procfile`. Its 180-second Gunicorn timeout allows the combined prediction
+   route to finish running all three models. The model files and class metadata
+   are in `backend/saved_model`.
 3. After the service is deployed, copy its public URL (for example,
    `https://your-service.up.railway.app`).
 4. The production Vercel origin is included in the backend CORS allowlist.
